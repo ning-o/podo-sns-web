@@ -1,4 +1,10 @@
-/* 통합 포스트 컴포넌트 */
+/**
+ * @description 메인 화면 게시글 카드 통합 컴포넌트
+ * - 인덱스 번호에 따른 좌우 교차 레이아웃(row/row-reverse) 자동 적용
+ * - 게시글별 실시간 댓글 갯수 조회 및 좋아요 상태 관리
+ * - 미디어 쿼리를 통한 모바일 최적화 레이아웃 전환 대응
+ */
+
 import { useEffect, useState } from 'react';
 import styled from 'styled-components';
 import { useNavigate } from 'react-router-dom';
@@ -103,13 +109,13 @@ const PostContainer = styled.div`
     display: flex;
     align-items: center;
     gap: 40px;
-    margin: 50px auto; /* PC에서도 중앙 정렬 유지 */
+    margin: 50px auto;
     padding: 25px;
     background-color: #ffffff;
     border-radius: 40px;
     box-shadow: 0 10px 20px rgba(0,0,0,0.05);
     width: 100%;
-    max-width: 800px; /* 너무 퍼지지 않게 한계 설정 */
+    max-width: 800px;
     box-sizing: border-box;
 
     flex-direction: ${props => props.isLeft ? 'row' : 'row-reverse'};
@@ -118,9 +124,9 @@ const PostContainer = styled.div`
         flex-direction: column !important;
         gap: 20px;
         padding: 20px;
-        margin: 30px auto; /* 상하 여백 주면서 가로 중앙 정렬 */
+        margin: 30px auto;
         border-radius: 25px;
-        width: 92%; /* 양옆 여백 균형을 위해 수치 조정 */
+        width: 92%;
     }
 `;
 
@@ -135,7 +141,7 @@ const PostContent = styled.div`
     @media (max-width: 768px) {
         min-height: auto;
         padding: 0;
-        text-align: center; /* 모바일에서는 중앙 정렬 */
+        text-align: center;
         width: 100%;
     }
 
@@ -166,13 +172,13 @@ const DateLabel = styled.small`
         position: static;
         display: block;
         margin-top: 20px;
-        text-align: center; /* 모바일 중앙 정렬 */
+        text-align: center;
     }
 `;
 
 const LikeTag = styled.div`
     position: absolute;
-    top: 25px; /* 작성일자와의 여백에 영향줌 */
+    top: 25px;
     ${props => props.isLeft ? 'right: 0;' : 'left: 0;'}
     font-size: 0.85rem;
     color: #9c4dcc;
@@ -184,7 +190,7 @@ const LikeTag = styled.div`
     @media (max-width: 768px) {
         position: static;
         display: inline-block;
-        margin-top: 10px; /* 모바일에서도 위 요소와 간격 추가 */
+        margin-top: 10px;
     }
 `;
 
@@ -195,7 +201,7 @@ const ButtonGroup = styled.div`
     justify-content: ${props => props.isLeft ? 'flex-end' : 'flex-start'};
 
     @media (max-width: 768px) {
-        justify-content: center; /* 모바일 버튼 중앙 정렬 */
+        justify-content: center;
         margin-top: 25px;
     }
 `;

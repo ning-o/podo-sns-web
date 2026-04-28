@@ -1,4 +1,10 @@
-/* 게시글 수정 페이지 컴포넌트 */
+/**
+ * @description 기존 게시글 수정 페이지 컴포넌트
+ * - useParams를 통해 URL 파라미터에서 게시글 ID를 추출하여 상세 데이터 로드
+ * - 기존 데이터 불러오기(GET)와 수정 데이터 전송(POST)의 생명주기 관리
+ * - 수정 완료 시 목록 새로고침 및 메인 페이지 네비게이션 처리
+ */
+
 import { useState, useEffect } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import axios from 'axios';
@@ -52,7 +58,7 @@ const EditPost = ({ onUploadSuccess }) => {
 
             if (response.data.success) {
                 alert(response.data.message);
-                onUploadSuccess(); // 목록 새로고침 [cite: 2025-12-24]
+                onUploadSuccess(); // 목록 새로고침
                 navigate('/');      // 홈으로 이동
             } else {
                 alert(response.data.message); // 비밀번호 틀림 등 에러 메시지 출력

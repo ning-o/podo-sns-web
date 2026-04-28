@@ -1,4 +1,10 @@
-/* 게시글 좋아요 전용 컴포넌트 */
+/**
+ * @description 게시글 좋아요 인터랙션 전용 컴포넌트
+ * - Styled-components의 keyframes를 활용한 포도 입자 팝업 애니메이션 구현
+ * - 사용자 클릭 시 즉각적인 시각적 피드백(애니메이션)과 서버 통신 병행
+ * - 이미지 유무에 따른 플레이스홀더 처리 및 버튼 클릭 최적화
+ */
+
 import { useState, useEffect } from 'react';
 import styled, { keyframes } from 'styled-components';
 import axios from 'axios';
@@ -12,7 +18,7 @@ const LikeButton = ({ postId, initialLikes, imageUrl, isPopping, randomPos, onLi
     return (
         <PostImageContainer className={isPopping ? 'popping' : ''} onClick={onLike}>
             <img src={imageUrl || 'https://via.placeholder.com/180'} alt='포도' />
-            {/* 랜덤 폭죽 입자들 */}
+            {/* 랜덤 포도 입자들 */}
             {isPopping && randomPos.map((pos, i) => (
                 <div 
                     key={i} 
@@ -39,7 +45,7 @@ const PostImageContainer = styled.div`
         object-fit: cover;
     }
 
-    /* 클릭 시 경계선까지 같이 작아지게 수정 */
+    // 클릭 시 경계선까지 같이 작아지게 수정
     &:active { 
         transform: scale(0.95); 
     }

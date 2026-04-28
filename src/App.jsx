@@ -75,7 +75,7 @@ return (
         <Navigation searchTerm={searchTerm} setSearchTerm={setSearchTerm} />
 
         <Routes>
-          <Route path='/' element={ /* 메인홈 */
+          <Route path='/' element={ // 메인홈
             loading ? (
               <p>로딩 중...</p>
             ) : (
@@ -84,7 +84,7 @@ return (
                   <Posts 
                     key={post.id} 
                     post={post} 
-                    index={index} // 지그재그 배치를 위해 index 전달 필수!
+                    index={index} // 지그재그 배치를 위해 index 전달
                     onDelete={handleDelete} 
                   />
                 ))}

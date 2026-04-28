@@ -1,4 +1,10 @@
-/* 댓글 관리 통합 컴포넌트 */
+/**
+ * @description 게시글별 댓글 관리 통합 컴포넌트
+ * - Axios를 활용한 댓글 목록 조회(GET), 등록(POST), 삭제(POST) API 연동
+ * - 상태 관리를 통해 댓글 입력창 확장/축소 및 실시간 카운팅 구현
+ * - 사용자 비밀번호 확인을 통한 삭제 권한 검증 로직 포함
+ */
+
 import { useState, useEffect } from 'react';
 import axios from 'axios';
 import styled from 'styled-components';

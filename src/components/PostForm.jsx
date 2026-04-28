@@ -1,3 +1,10 @@
+/**
+ * @description 새로운 게시글 작성을 위한 폼 컴포넌트
+ * - 사용자 ID, 제목, 내용, 비밀번호, 이미지 URL 입력 관리
+ * - 입력 데이터 유효성 검사 및 API 서버(PHP) 전송 처리
+ * - 등록 성공 시 게시글 목록 갱신 및 홈으로 이동
+ */
+
 import { useState } from "react";
 import styled from "styled-components";
 import { createPost } from "../api/podoApi";

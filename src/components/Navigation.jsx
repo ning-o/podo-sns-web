@@ -1,7 +1,15 @@
+/**
+ * @description 상단 네비게이션 바 컴포넌트
+ * - 조건부 렌더링을 통해 현재 페이지(홈/글쓰기)에 맞는 최적화된 메뉴 노출
+ * - 홈 화면: 검색창 및 글쓰기 버튼 활성화
+ * - 글쓰기 화면: 이전 페이지로 돌아가기 버튼 활성화
+ * - Glassmorphism(반투명) 디자인 적용 및 상단 고정 레이아웃 구현
+ */
+
 import { Link, useLocation } from "react-router-dom";
 import styled from "styled-components";
 
-const Navigation = ({searchTerm, setSearchTerm})=>{ // 부모한테 검색상태(searchTerm, setSearchTerm) 전달 받음
+const Navigation = ({searchTerm, setSearchTerm})=>{ // 부모한테 검색상태 전달 받음
 
     const location = useLocation();
 
@@ -40,7 +48,7 @@ const Navigation = ({searchTerm, setSearchTerm})=>{ // 부모한테 검색상태
 };
 
 const NavSection = styled.nav`
-    position: fixed; /* 화면 상단 고정 */
+    position: fixed; // 화면 상단 고정
     top: 20px;
     left: 50%;
     transform: translateX(-50%);
@@ -55,12 +63,12 @@ const NavSection = styled.nav`
     padding: 0 25px;
     z-index: 1000;
 
-    background: rgba(255, 255, 255, 0.7); /* 반투명 흰색 */
-    backdrop-filter: blur(12px); /* 배경 흐림 처리 */
+    background: rgba(255, 255, 255, 0.7); // 반투명 흰색
+    backdrop-filter: blur(12px); // 배경 흐림 처리
     -webkit-backdrop-filter: blur(12px);
-    border: 1px solid rgba(255, 255, 255, 0.3); /* 유리의 얇은 테두리 느낌 */
+    border: 1px solid rgba(255, 255, 255, 0.3); // 유리의 얇은 테두리 느낌
     border-radius: 30px; 
-    box-shadow: 0 8px 32px 0 rgba(156, 77, 204, 0.15); /* 은은한 보라색 그림자 */
+    box-shadow: 0 8px 32px 0 rgba(156, 77, 204, 0.15);
 `;
 
 // 검색어 입력창

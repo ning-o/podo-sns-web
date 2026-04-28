@@ -1,3 +1,10 @@
+/**
+ * @description 애플리케이션 공통 레이아웃 컴포넌트
+ * - 전체 페이지의 일관된 배경색과 중앙 정렬 레이아웃 제공
+ * - 미디어 쿼리를 활용한 반응형 최대 너비 및 여백 설정
+ * - children 구조를 통해 다양한 페이지 콘텐츠를 감싸는 Wrapper 역할 수행
+ */
+
 import styled from "styled-components";
 
 const MainLayout = ({children})=>{

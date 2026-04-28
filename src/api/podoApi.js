@@ -1,16 +1,26 @@
+/**
+ * @description 백엔드(PHP) API 서버와의 통신을 전담하는 Axios 모듈
+ * - 서비스 전반의 게시글 및 댓글 데이터 CRUD 인터페이스 정의
+ * - API 주소 상수화를 통한 유지보수성 확보 및 비동기(Async/Await) 에ㄴ러 핸들링
+ */
+
 import axios from 'axios';
 
-// PHP서버가 돌아가고 있는 기본 주소
+// API 서버 베이스 URL 설정
 const API_BASE_URL = 'https://mbca2025yjh.dothome.co.kr/podo_api';
 
-// 게시글 목록 가져오기 PRD
+/** =================================================================
+ *  1. 게시글 관련 API (Posts)
+ *  ================================================================= */
+
+// 전체 게시글 목록 조회
 export const fetchPosts = async ()=>{
     try{
         const response = await axios.get(`${API_BASE_URL}/posts/fetch_posts.php`);
         return response.data;
     }catch(error){
         console.error('데이터 수신 중 error', error);
-        throw error; //에러를 상위(App.jsx)로 던져서 처리하게 함
+        throw error;
     }
 };
 
@@ -25,7 +35,7 @@ export const deletePost= async(id, password) => {
     }
 };
 
-// 게시글 쓰기
+// 신규 게시글 등록
 export const createPost = async (postData) => {
     try{
         const response = await axios.post(`${API_BASE_URL}/posts/create_post.php`, postData);
@@ -37,9 +47,11 @@ export const createPost = async (postData) => {
 };
 
 
-// ===============================댓글==================================
+/** =================================================================
+ *  2. 댓글 관련 API (Comments)
+ *  ================================================================= */
 
-// 댓글 조회
+// 특정 게시글의 댓글 목록 조회
 export const fetchComments = async(postId)=>{
     try{
         const response = await axios.get(`${API_BASE_URL}/comments/fetch_comments.php?post_id=${postId}`);
@@ -50,7 +62,7 @@ export const fetchComments = async(postId)=>{
     }
 };
 
-// 댓글 쓰기
+// 댓글 등록
 export const createComment = async(commentData)=>{
     try{
         const response = await axios.post(`${API_BASE_URL}/comments/create_comment.php`, commentData);
