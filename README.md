@@ -23,3 +23,6 @@
 
 ## 연결된 백엔드
 - https://github.com/ning-o/podo-sns-backend
+
+### 실제 사용 모습 (메인 홈)
+<img width="442" height="790" alt="포도SNS_메인 홈" src="https://github.com/user-attachments/assets/74cec8ea-5ef5-47d5-b0d8-4ae5081e9731" />
